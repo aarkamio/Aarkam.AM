@@ -1,11 +1,11 @@
 # Aarkam AM CLI — Sovereign Fabric Management CLI
-# Official Production Air-Gapped Installation Guide (Version 1.0.2-GA)
+# Official Production Air-Gapped Installation Guide (Version 1.0.3-GA)
 
 | Specification | Details |
 | :--- | :--- |
-| **Document Identifier** | `ARK-AM-INSTALL-V1.0.2` |
+| **Document Identifier** | `ARK-AM-INSTALL-V1.0.3` |
 | **Product** | Aarkam Control Plane Management CLI (`am`) |
-| **Release Version** | `V-1.0.2-GA (Production Stable)` |
+| **Release Version** | `V-1.0.3-GA (Production Stable)` |
 | **Architectural Scope** | Unified Administrative Control Plane CLI for Rokka & Abodi |
 | **Target Audience** | Enterprise Storage Administrators, Infrastructure Operators, Defense Datacenter Engineers |
 | **Compliance Level** | Saudi NCA ECC-2:2024, NCA CSCC-1:2023, FIPS 140-3 Zero-Trust Architecture |
@@ -58,12 +58,12 @@ flowchart LR
 
 ## 3. Binary Package Download (GitHub Releases)
 
-Official standalone binaries and air-gapped installation bundles are distributed via [GitHub Releases (v1.0.2)](https://github.com/aarkamio/Aarkam/releases/tag/v1.0.2).
+Official standalone binaries and air-gapped installation bundles are distributed via [GitHub Releases (am-v1.0.3)](https://github.com/aarkamio/Aarkam.AM/releases/tag/am-v1.0.3).
 
 | Platform | Package Asset | Download Link |
 | :--- | :--- | :--- |
-| **Linux (x64)** | `am-v1.0.2-linux-x64.zip` | [Download from GitHub](https://github.com/aarkamio/Aarkam/releases/download/v1.0.2/am-v1.0.2-linux-x64.zip) |
-| **Windows (x64)** | `am-v1.0.2-win-x64.zip` | [Download from GitHub](https://github.com/aarkamio/Aarkam/releases/download/v1.0.2/am-v1.0.2-win-x64.zip) |
+| **Linux (x64)** | `am-v1.0.3-linux-x64.zip` | [Download from GitHub](https://github.com/aarkamio/Aarkam.AM/releases/download/am-v1.0.3/am-v1.0.3-linux-x64.zip) |
+| **Windows (x64)** | `am-v1.0.3-win-x64.zip` | [Download from GitHub](https://github.com/aarkamio/Aarkam.AM/releases/download/am-v1.0.3/am-v1.0.3-win-x64.zip) |
 
 ---
 
@@ -74,18 +74,18 @@ Under Microsoft Windows Enterprise & Saudi NCA security compliance:
 - Operator tokens are cached in **`%LOCALAPPDATA%\Aarkam\`** (encrypted via Windows DPAPI / CNG).
 
 ### Option A: Automated Installation (Recommended)
-1. Download and extract `am-v1.0.2-win-x64.zip`:
+1. Download and extract `am-v1.0.3-win-x64.zip`:
    ```powershell
-   Invoke-WebRequest -Uri "https://github.com/aarkamio/Aarkam/releases/download/v1.0.2/am-v1.0.2-win-x64.zip" -OutFile "am-v1.0.2-win-x64.zip"
-   Expand-Archive -Path "am-v1.0.2-win-x64.zip" -DestinationPath ".\am-v1.0.2-win-x64" -Force
-   cd ".\am-v1.0.2-win-x64"
+   Invoke-WebRequest -Uri "https://github.com/aarkamio/Aarkam.AM/releases/download/am-v1.0.3/am-v1.0.3-win-x64.zip" -OutFile "am-v1.0.3-win-x64.zip"
+   Expand-Archive -Path "am-v1.0.3-win-x64.zip" -DestinationPath ".\am-v1.0.3-win-x64" -Force
+   cd ".\am-v1.0.3-win-x64"
    ```
 2. Open PowerShell as **Administrator** and execute the installer:
    ```powershell
    .\install-am.ps1
    ```
 3. The script:
-   - Deploys `am.exe` to `C:\Program Files\Aarkam\AM\am.exe`.
+   - Deploys `am.exe` and `appsettings.json` to `C:\Program Files\Aarkam\AM\`.
    - Adds `C:\Program Files\Aarkam\AM` to the Machine `PATH` environment variable safely.
    - Broadcasts `WM_SETTINGCHANGE` so all terminals recognize `am` immediately without rebooting.
 4. Verify in a new PowerShell window:
@@ -112,11 +112,12 @@ if ($machinePath -notlike "*C:\Program Files\Aarkam\AM*") {
 
 ## 5. Linux Installation (`/usr/local/bin/am`)
 
-1. Download and extract `am-v1.0.2-linux-x64.zip`:
+1. Download and extract `am-v1.0.3-linux-x64.zip`:
    ```bash
-   curl -fSL -o am-v1.0.2-linux-x64.zip "https://github.com/aarkamio/Aarkam/releases/download/v1.0.2/am-v1.0.2-linux-x64.zip"
-   unzip am-v1.0.2-linux-x64.zip -d ./am-v1.0.2-linux-x64
-   cd ./am-v1.0.2-linux-x64
+   curl -fSL -o am-v1.0.3-linux-x64.zip "https://github.com/aarkamio/Aarkam.AM/releases/download/am-v1.0.3/am-v1.0.3-linux-x64.zip"
+   unzip am-v1.0.3-linux-x64.zip -d ./am-v1.0.3-linux-x64
+   cd ./am-v1.0.3-linux-x64
+   chmod +x ./install-am.sh
    ```
 2. Run the installer as root:
    ```bash

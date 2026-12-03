@@ -1,12 +1,12 @@
 # =========================================================================
-# Aarkam AM CLI — Sovereign Fabric Management Utility (v1.0.2)
+# Aarkam AM CLI — Sovereign Fabric Management Utility (v1.0.5)
 # Production Container Image (Option A: Release Artifact Distribution)
 # =========================================================================
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runtime
 
 LABEL org.opencontainers.image.title="Aarkam AM CLI" \
       org.opencontainers.image.description="Unified command-line interface & interactive REPL for Aarkam Sovereign Storage Fabric" \
-      org.opencontainers.image.version="1.0.2" \
+      org.opencontainers.image.version="1.0.5" \
       org.opencontainers.image.vendor="Aarkam.IO" \
       org.opencontainers.image.licenses="Proprietary"
 

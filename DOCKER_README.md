@@ -1,22 +1,22 @@
-# Aarkam AM CLI — Sovereign Fabric Management Container
+# Aarkam AM CLI — Sovereign Fabric Management Container (`v1.0.5`)
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/aarkam/aarkam.am.svg)](https://hub.docker.com/r/aarkam/aarkam.am)
-[![Docker Image Size](https://img.shields.io/docker/image-size/aarkam/aarkam.am/latest.svg)](https://hub.docker.com/r/aarkam/aarkam.am)
-[![Version](https://img.shields.io/badge/version-v1.0.2-blue.svg)](https://github.com/aarkamio/Aarkam)
-[![Architecture](https://img.shields.io/badge/arch-linux%2Fx64-orange.svg)](https://hub.docker.com/r/aarkam/aarkam.am)
+[![Version](https://img.shields.io/badge/version-v1.0.5--GA-blue.svg?style=for-the-badge&logo=semver)](https://github.com/aarkamio/Aarkam.AM)
+[![Docker Image](https://img.shields.io/badge/docker-aarkam%2Faarkam.am%3Av1.0.5-2496ED.svg?style=for-the-badge&logo=docker)](https://hub.docker.com/r/aarkam/aarkam.am)
+[![Rokka Fabric](https://img.shields.io/badge/Rokka-v1.0.5-008080.svg?style=for-the-badge)](https://hub.docker.com/r/aarkam/aarkam.rokka)
+[![Abodi Agent](https://img.shields.io/badge/Abodi-v1.0.5-008080.svg?style=for-the-badge)](https://hub.docker.com/r/aarkam/aarkam.abodi)
+[![Kdouja Engine](https://img.shields.io/badge/Kdouja-v1.0.7-purple.svg?style=for-the-badge)](https://hub.docker.com/r/aarkam/aarkam.kdouja)
+[![Architecture](https://img.shields.io/badge/arch-linux%2Fx64-333333.svg?style=for-the-badge&logo=linux)](https://hub.docker.com/r/aarkam/aarkam.am)
 
-Official container image for **Aarkam AM CLI** — the unified administrative tool and interactive REPL shell for the **Aarkam Sovereign Storage Fabric**. `am` manages cluster topology, certificates, node lifecycle, Raft consensus, and hardware diagnostics across **Rokka** and **Abodi** deployments.
+Official container image for **Aarkam AM CLI (`v1.0.5`)** — the unified administrative CLI and interactive REPL shell for the **Aarkam Sovereign Storage Fabric**. Manage cluster topology, offline license activation, certificate verification, node lifecycle, S3 storage, and hardware diagnostics across **Rokka (`v1.0.5`)**, **Abodi (`v1.0.5`)**, and **Kdouja (`v1.0.7`)**.
 
 ---
 
 ## 1. Quick Start
 
-### Pull the Image
-
 ```bash
+docker pull aarkam/aarkam.am:v1.0.5
+# or latest
 docker pull aarkam/aarkam.am:latest
-# or explicit version
-docker pull aarkam/aarkam.am:v1.0.2
 ```
 
 ---
@@ -25,72 +25,74 @@ docker pull aarkam/aarkam.am:v1.0.2
 
 ### A. Interactive REPL Shell Mode
 
-Drop directly into the high-productivity interactive shell with syntax highlighting, autocomplete, and live status context:
+Launch the interactive `am>` shell with live cluster context and tab completion:
 
 ```bash
 docker run --rm -it \
-  -v aarkam_certs:/var/lib/aarkam \
+  -v aarkam_am_state:/root/.aarkam \
   -v $(pwd):/workspace \
   -e ROKKA_COORDINATOR_URL="https://rokka-coordinator.aarkam:57774" \
-  aarkam/aarkam.am
+  aarkam/aarkam.am:v1.0.5
 ```
 
-When started with no arguments in an interactive terminal, `am` launches the dynamic REPL shell:
 ```text
-  ___   ___  ______ _   __  ___  ___  ___
- / _ \ / _ \ | ___ \ | / / / _ \ |  \/  |
-/ /_\ / /_\ \| |_/ / |/ / / /_\ \| .  . |
-|  _  |  _  ||    /|    \ |  _  || |\/| |
-| | | | | | || |\ \| |\  \| | | || |  | |
-\_| |_|_| |_/\_| \_\_| \_/\_| |_/\_|  |_/
+Aarkam Fabric Management Interface [V-1.0.5]
+Connected to: https://rokka-coordinator.aarkam:57774
 
-Aarkam Fabric Management Interface [v1.0.2]
-Connected to: https://rokka-coordinator.aarkam:57774 (Status: Healthy | Nodes: 3)
-
-am> help
+am> auth login --username <operator-username>
 am> cluster status
 am> node list
+am> diagnose cluster
 ```
-
----
 
 ### B. One-Shot Command Execution Mode
 
-Pass commands directly to `am` for automated scripts, CI/CD, or deployment orchestration:
+Pass any `am` command directly for CI/CD, scripting, or air-gapped administration:
 
 ```bash
-# Print general help
-docker run --rm aarkam/aarkam.am --help
+# Check CLI version and help
+docker run --rm aarkam/aarkam.am:v1.0.5 --version
+docker run --rm aarkam/aarkam.am:v1.0.5 --help
 
-# Generate a Zero-Trust Root CA and mTLS certificate bundle
-docker run --rm \
-  -v $(pwd)/security:/var/lib/aarkam \
-  -e ROKKA_CLUSTER_CA_PASSWORD="YourStrongPassword123!" \
-  aarkam/aarkam.am cert init-ca --output /var/lib/aarkam
-
-# Query cluster health
-docker run --rm \
+# Authenticate operator session (persisted in mounted volume)
+docker run --rm -it \
   --network aarkam-net \
+  -v aarkam_am_state:/root/.aarkam \
   -e ROKKA_COORDINATOR_URL="https://rokka-coordinator.aarkam:57774" \
-  aarkam/aarkam.am cluster health
+  aarkam/aarkam.am:v1.0.5 auth login --username <operator-username>
 
-# Inspect bare-metal storage node diagnostics (Abodi)
+# Query cluster status and node fleet
 docker run --rm \
   --network aarkam-net \
-  aarkam/aarkam.am node inspect --node-id "abodi-node-01"
+  -v aarkam_am_state:/root/.aarkam \
+  -e ROKKA_COORDINATOR_URL="https://rokka-coordinator.aarkam:57774" \
+  aarkam/aarkam.am:v1.0.5 cluster status
+
+# Inspect and verify Aarkam-issued node mTLS certificates (read-only)
+docker run --rm \
+  --network aarkam-net \
+  -v aarkam_am_state:/root/.aarkam \
+  -e ROKKA_COORDINATOR_URL="https://rokka-coordinator.aarkam:57774" \
+  aarkam/aarkam.am:v1.0.5 cert list
+
+# Run full cluster or node diagnostics
+docker run --rm \
+  --network aarkam-net \
+  -v aarkam_am_state:/root/.aarkam \
+  -e ROKKA_COORDINATOR_URL="https://rokka-coordinator.aarkam:57774" \
+  aarkam/aarkam.am:v1.0.5 diagnose node <NODE_CODE>
 ```
 
 ---
 
-## 3. Storage Architecture Alignment
+## 3. Ecosystem Compatibility (`v1.0.5`)
 
-Aarkam Fabric consists of three core components:
-
-| Component | Image | Function |
-| :--- | :--- | :--- |
-| **Aarkam AM CLI** | `aarkam/aarkam.am` | Admin CLI & Interactive REPL Control Plane |
-| **Aarkam Rokka** | [`aarkam/aarkam.rokka`](https://hub.docker.com/r/aarkam/aarkam.rokka) | Raft Consensus, S3 Gateway & Cluster Coordinator |
-| **Aarkam Abodi** | [`aarkam/aarkam.abodi`](https://hub.docker.com/r/aarkam/aarkam.abodi) | Bare-Metal Storage Node Daemon & Hardware Diagnostics |
+| Component | Version / Tag | Container Image |
+| :--- | :---: | :--- |
+| **Aarkam AM CLI** | **`v1.0.5`** (`latest`) | `aarkam/aarkam.am:v1.0.5` |
+| **Aarkam Rokka** | **`v1.0.5`** (`latest`) | `aarkam/aarkam.rokka:v1.0.5` |
+| **Aarkam Abodi** | **`v1.0.5`** (`latest`) | `aarkam/aarkam.abodi:v1.0.5` |
+| **Aarkam Kdouja** | **`v1.0.7`** (`latest`) | `aarkam/aarkam.kdouja:v1.0.7` |
 
 ---
 
@@ -98,50 +100,16 @@ Aarkam Fabric consists of three core components:
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `ROKKA_COORDINATOR_URL` | `https://rokka-coordinator.aarkam:57774` | Coordinator gRPC mTLS control plane endpoint |
-| `ROKKA_CLUSTER_CA_PASSWORD` | *(None)* | Password for decrypting/encrypting mTLS cluster root CA |
-| `DOTNET_CLI_TELEMETRY_OPTOUT` | `1` | Disables telemetry for hardened air-gapped environments |
+| `ROKKA_COORDINATOR_URL` | `https://rokka-coordinator.aarkam:57774` | Target Rokka Coordinator endpoint |
+| `ROKKA_GATEWAY_URL` | `https://rokka-gateway.aarkam:57772` | Target Rokka Gateway endpoint |
+| `DOTNET_CLI_TELEMETRY_OPTOUT` | `1` | Keeps container 100% air-gapped and zero-egress |
 
 ---
 
 ## 5. Persistent Volumes
 
-| Mount Path | Description | Recommended Usage |
-| :--- | :--- | :--- |
-| `/workspace` | Container default working directory | Mount host directory `$(pwd):/workspace` for outputs |
-| `/var/lib/aarkam` | Cluster certificates & credentials | Mount persistent named volume `aarkam_certs:/var/lib/aarkam` |
-| `/etc/aarkam` | Static cluster configuration | Mount configuration files `appsettings.json` |
-
----
-
-## 6. Docker Compose Example
-
-```yaml
-version: '3.8'
-
-services:
-  am-cli:
-    image: aarkam/aarkam.am:v1.0.2
-    container_name: aarkam-cli
-    stdin_open: true
-    tty: true
-    networks:
-      - aarkam-cluster
-    environment:
-      - ROKKA_COORDINATOR_URL=https://rokka-coordinator.aarkam:57774
-    volumes:
-      - ./security:/var/lib/aarkam
-      - ./:/workspace
-
-networks:
-  aarkam-cluster:
-    external: true
-```
-
----
-
-## 7. Security and Support
-
-- **Air-Gapped Ready**: Self-contained single-file Linux binary runs entirely offline.
-- **Zero-Trust PKI**: Built-in support for ECDSA/P-384 and modern AES-GCM encrypted PKCS#12 bundles.
-- **Documentation**: [https://github.com/aarkamio/Aarkam](https://github.com/aarkamio/Aarkam)
+| Container Path | Purpose |
+| :--- | :--- |
+| `/root/.aarkam` | Operator session state and CLI configuration |
+| `/workspace` | Working directory for `.arkbundle` files, reports, and exports |
+| `/etc/aarkam` | Global CLI configuration (`appsettings.json`) |

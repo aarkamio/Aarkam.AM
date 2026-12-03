@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Image Version Tag (e.g. 1.0.2)'
+        description: 'Image Version Tag (e.g. 1.0.5)'
         required: true
-        default: '1.0.2'
+        default: '1.0.5'
       release_tag:
-        description: 'GitHub Release Tag to fetch binary from (e.g. am-v1.0.2 or v1.0.2)'
+        description: 'GitHub Release Tag to fetch binary from (e.g. am-v1.0.5 or v1.0.5)'
         required: false
-        default: 'am-v1.0.2'
+        default: 'am-v1.0.5'
 
 permissions:
   contents: read
@@ -51,7 +51,7 @@ jobs:
           CLEAN_VER="${CLEAN_VER#v}"
           CLEAN_VER="${CLEAN_VER#-}"
           if [ -z "${CLEAN_VER}" ]; then
-            CLEAN_VER="${{ github.event.inputs.version || '1.0.2' }}"
+            CLEAN_VER="${{ github.event.inputs.version || '1.0.3' }}"
           fi
           
           echo "version=${CLEAN_VER}" >> $GITHUB_OUTPUT
