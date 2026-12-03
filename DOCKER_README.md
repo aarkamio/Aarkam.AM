@@ -9,6 +9,8 @@
 
 Official container image for **Aarkam AM CLI (`v1.0.5`)** — the unified administrative CLI and interactive REPL shell for the **Aarkam Sovereign Storage Fabric**. Manage cluster topology, offline license activation, certificate verification, node lifecycle, S3 storage, and hardware diagnostics across **Rokka (`v1.0.5`)**, **Abodi (`v1.0.5`)**, and **Kdouja (`v1.0.7`)**.
 
+> **Full CLI Reference & Use Cases:** See [**COMMAND_GUIDE.md**](./COMMAND_GUIDE.md) for all 26 command groups, flags, exit codes, and end-to-end production playbooks.
+
 ---
 
 ## 1. Quick Start

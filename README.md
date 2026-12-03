@@ -9,7 +9,7 @@
 
 **Aarkam AM CLI (`v1.0.5`)** (`am` / `am.exe`) is the unified administrative command-line tool and interactive REPL shell for operating the **Aarkam Sovereign Storage Fabric**. Built as a single self-contained binary with zero runtime dependencies, `am` orchestrates **Rokka (`v1.0.5`)**, **Abodi (`v1.0.5`)**, and **Kdouja (`v1.0.7`)** clusters in 100% air-gapped environments.
 
-> **v1.0.5 Documentation:** [Installation Guide](./V-1.0.5/INSTALLATION_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.0.5 Release Notes](./V-1.0.5/RELEASE_NOTES.md) · [Checksums](./V-1.0.5/SHA256SUMS.txt)
+> **v1.0.5 Documentation:** [Complete Commands Guide](./COMMAND_GUIDE.md) · [Installation Guide](./V-1.0.5/INSTALLATION_GUIDE.md) · [Docker Deployment Guide](./DOCKER_README.md) · [v1.0.5 Release Notes](./V-1.0.5/RELEASE_NOTES.md) · [Checksums](./V-1.0.5/SHA256SUMS.txt)
 
 ---
 
@@ -62,11 +62,12 @@ docker run --rm -it -e ROKKA_COORDINATOR_URL="https://rokka-coordinator.aarkam:5
 
 ## Common Operator Commands
 
+> **Full Reference & Operational Playbooks:** See [**COMMAND_GUIDE.md**](./COMMAND_GUIDE.md) for all **26 command groups**, every subcommand, option, alias, exit code, and 9 end-to-end production use-case playbooks (Day-0 air-gapped activation, node commissioning, planned maintenance & draining, incident triage, erasure coding migration, backup/restore, S3/KV operations, rolling upgrades, and CI/CD automation).
+
 ```bash
 am --version
-am config set --endpoint "https://rokka-coordinator.aarkam:57774"
 am auth login --username <operator-username>
-am cluster status
+am cluster status --detailed
 am node list
 am diagnose cluster
 am cert list
@@ -77,6 +78,7 @@ am tenant inspect
 
 ## Release Archives (`V-1.0.5`)
 
+- **Complete Commands Guide:** [`COMMAND_GUIDE.md`](./COMMAND_GUIDE.md) · [`V-1.0.5/COMMAND_GUIDE.md`](./V-1.0.5/COMMAND_GUIDE.md)
 - **Linux x64:** `V-1.0.5/am-v1.0.5-linux-x64.zip` + `V-1.0.5/install-am.sh`
 - **Windows x64:** `V-1.0.5/am-v1.0.5-win-x64.zip` + `V-1.0.5/install-am.ps1`
 - **Integrity Manifest:** `V-1.0.5/SHA256SUMS.txt`
